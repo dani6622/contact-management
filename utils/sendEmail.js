@@ -1,9 +1,9 @@
 const nodemailer = require('nodemailer');
 require('dotenv').config();
+const asyncHandler = require('express-async-handler');
 
 
-console.log("entered send mail file..");
-const sendEmail = async (email, subject, message) => {
+const sendEmail = asyncHandler (async (email, subject, message) => {
     console.log("entered send mail func..")
   try {
     const transporter = nodemailer.createTransport({
@@ -29,9 +29,12 @@ const sendEmail = async (email, subject, message) => {
 
 
   } catch (error) {
-    throw error;
+    console.log("error sending mail:", error.message);
+    // res.status(400);
+    throw error();
   }
-};
+});
+
 
 // sendEmail("daniyalrao285@gmail.com","OTP verification","54545");
 
